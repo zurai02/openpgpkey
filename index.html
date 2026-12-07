@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OpenPGP key · zurai02</title>
+<meta name="description" content="OpenPGP public key and Web Key Directory for mail.zurai02.is-a.dev">
+<style>
+:root{--bg:#0d1117;--card:#161b22;--line:#30363d;--fg:#e6edf3;--mut:#8b949e;--acc:#3fb950}
+@media (prefers-color-scheme:light){:root{--bg:#f6f8fa;--card:#fff;--line:#d0d7de;--fg:#1f2328;--mut:#656d76;--acc:#1a7f37}}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:var(--bg);color:var(--fg);font:16px/1.55 system-ui,-apple-system,Segoe UI,sans-serif;padding:24px}
+main{max-width:640px;width:100%;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:32px}
+h1{margin:0 0 4px;font-size:1.6rem}p.sub{margin:0 0 24px;color:var(--mut)}
+.label{font-size:.75rem;text-transform:uppercase;letter-spacing:.08em;color:var(--mut);margin:20px 0 6px}
+.fp{font:600 1.05rem/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;word-spacing:.15em;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--bg);display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
+pre{margin:0;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--bg);overflow-x:auto;font:.85rem/1.5 ui-monospace,Menlo,monospace}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+a.btn,button{appearance:none;border:1px solid var(--line);background:var(--bg);color:var(--fg);padding:9px 14px;border-radius:9px;font:inherit;font-size:.9rem;text-decoration:none;cursor:pointer}
+a.btn.primary{background:var(--acc);border-color:var(--acc);color:#fff}
+.meta{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;font-size:.9rem}.meta span:nth-child(odd){color:var(--mut)}
+footer{margin-top:28px;font-size:.8rem;color:var(--mut)}
+</style>
+</head>
+<body>
+<main>
+<h1>OpenPGP public key</h1>
+<p class="sub">zurai02 · mail.zurai02.is-a.dev</p>
+
+<div class="label">Fingerprint</div>
+<div class="fp"><span id="fp">B17D 327D 6FF3 75EA 6F69 BECA 1FAB A434 C713 365D</span><button onclick="navigator.clipboard.writeText('B17D327D6FF375EA6F69BECA1FABA434C713365D');this.textContent='Copied'">Copy</button></div>
+
+<div class="label">Details</div>
+<div class="meta">
+<span>Algorithm</span><span>Ed25519 (sign) · Cv25519 (encrypt)</span>
+<span>Key ID</span><span>1FABA434C713365D</span>
+<span>Discovery</span><span>Web Key Directory (advanced method)</span>
+</div>
+
+<div class="label">Import</div>
+<pre>curl -sL https://openpgpkey.mail.zurai02.is-a.dev/contact.asc | gpg --import</pre>
+
+<div class="row">
+<a class="btn primary" href="/contact.asc" download>Download key (.asc)</a>
+<a class="btn" href="https://keys.openpgp.org/search?q=B17D327D6FF375EA6F69BECA1FABA434C713365D">keys.openpgp.org</a>
+</div>
+
+<footer>Always compare the fingerprint above before trusting this key.</footer>
+</main>
+</body>
+</html>
