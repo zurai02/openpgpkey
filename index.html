@@ -5,6 +5,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>OpenPGP key · zurai02</title>
 <meta name="description" content="OpenPGP public key and Web Key Directory for mail.zurai02.is-a.dev">
+<meta name="color-scheme" content="dark light">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%233fb950%27/%3E%3Cpath d=%27M12 14v-3a4 4 0 0 1 8 0v3%27 fill=%27none%27 stroke=%27%23fff%27 stroke-width=%272.5%27/%3E%3Crect x=%279%27 y=%2714%27 width=%2714%27 height=%2710%27 rx=%272%27 fill=%27%23fff%27/%3E%3C/svg%3E">
+<link rel="alternate" type="application/pgp-keys" href="/contact.asc">
 <style>
 :root{--bg:#0d1117;--card:#161b22;--line:#30363d;--fg:#e6edf3;--mut:#8b949e;--acc:#3fb950}
 @media (prefers-color-scheme:light){:root{--bg:#f6f8fa;--card:#fff;--line:#d0d7de;--fg:#1f2328;--mut:#656d76;--acc:#1a7f37}}
@@ -18,6 +22,8 @@ pre{margin:0;padding:12px 14px;border:1px solid var(--line);border-radius:10px;b
 a.btn,button{appearance:none;border:1px solid var(--line);background:var(--bg);color:var(--fg);padding:9px 14px;border-radius:9px;font:inherit;font-size:.9rem;text-decoration:none;cursor:pointer}
 a.btn.primary{background:var(--acc);border-color:var(--acc);color:#fff}
 .meta{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;font-size:.9rem}.meta span:nth-child(odd){color:var(--mut)}
+.status{display:inline-flex;align-items:center;gap:8px;font-size:.85rem;padding:4px 10px;border:1px solid var(--line);border-radius:99px;margin-bottom:20px}.dot{width:8px;height:8px;border-radius:50%;background:var(--mut)}.ok .dot{background:var(--acc)}.bad .dot{background:#f85149}.warn .dot{background:#d29922}
+pre{position:relative}pre button{position:absolute;top:6px;right:6px;padding:4px 8px;font-size:.75rem}
 footer{margin-top:28px;font-size:.8rem;color:var(--mut)}
 </style>
 </head>
@@ -25,6 +31,7 @@ footer{margin-top:28px;font-size:.8rem;color:var(--mut)}
 <main>
 <h1>OpenPGP public key</h1>
 <p class="sub">zurai02 · mail.zurai02.is-a.dev</p>
+<div class="status" id="wkd"><span class="dot"></span><span id="wkdtxt">Checking WKD…</span></div>
 
 <div class="label">Fingerprint</div>
 <div class="fp"><span id="fp">B17D 327D 6FF3 75EA 6F69 BECA 1FAB A434 C713 365D</span><button onclick="navigator.clipboard.writeText('B17D327D6FF375EA6F69BECA1FABA434C713365D');this.textContent='Copied'">Copy</button></div>
@@ -33,18 +40,36 @@ footer{margin-top:28px;font-size:.8rem;color:var(--mut)}
 <div class="meta">
 <span>Algorithm</span><span>Ed25519 (sign) · Cv25519 (encrypt)</span>
 <span>Key ID</span><span>1FABA434C713365D</span>
+<span>Created</span><span>2026-12-04</span>
+<span>Expires</span><span id="exp">2028-12-03</span>
 <span>Discovery</span><span>Web Key Directory (advanced method)</span>
 </div>
 
 <div class="label">Import</div>
-<pre>curl -sL https://openpgpkey.mail.zurai02.is-a.dev/contact.asc | gpg --import</pre>
+<pre id="cmd1">gpg --auto-key-locate clear,wkd --locate-keys contact@mail.zurai02.is-a.dev<button onclick="cp(this)">Copy</button></pre>
+<div class="label">Or import directly</div>
+<pre id="cmd2">curl -sL https://openpgpkey.mail.zurai02.is-a.dev/contact.asc | gpg --import<button onclick="cp(this)">Copy</button></pre>
 
 <div class="row">
 <a class="btn primary" href="/contact.asc" download>Download key (.asc)</a>
-<a class="btn" href="https://keys.openpgp.org/search?q=B17D327D6FF375EA6F69BECA1FABA434C713365D">keys.openpgp.org</a>
+<a class="btn" href="https://keys.openpgp.org/search?q=B17D327D6FF375EA6F69BECA1FABA434C713365D" rel="noopener">keys.openpgp.org</a>
+<a class="btn" href="https://github.com/zurai02/openpgpkey" rel="noopener">Source</a>
 </div>
 
 <footer>Always compare the fingerprint above before trusting this key.</footer>
 </main>
+<script>
+function cp(b){const t=b.parentNode.firstChild.textContent.trim();navigator.clipboard.writeText(t);b.textContent='Copied';setTimeout(()=>b.textContent='Copy',1500)}
+(async()=>{const el=document.getElementById('wkd'),tx=document.getElementById('wkdtxt');
+const days=Math.round((new Date('2028-12-03T08:11:35Z')-Date.now())/864e5);
+try{const r=await fetch('/.well-known/openpgpkey/mail.zurai02.is-a.dev/hu/dj3498u4hyyarh35rkjfnghbjxug6b19?l=contact',{cache:'no-store'});
+const p=await fetch('/.well-known/openpgpkey/mail.zurai02.is-a.dev/policy',{cache:'no-store'});
+if(r.ok&&p.ok&&(await r.arrayBuffer()).byteLength>100){
+if(days<0){el.className='status bad';tx.textContent='Key expired'}
+else if(days<60){el.className='status warn';tx.textContent='WKD online · key expires in '+days+' days'}
+else{el.className='status ok';tx.textContent='WKD online · valid for '+days+' more days'}}
+else{el.className='status bad';tx.textContent='WKD lookup failed ('+r.status+')'}}
+catch(e){el.className='status bad';tx.textContent='WKD lookup failed'}})();
+</script>
 </body>
 </html>
