@@ -1,0 +1,26 @@
+name: Verify WKD
+on:
+  push:
+  schedule:
+    - cron: "0 6 * * 1"   # every Monday, catches upcoming expiry
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm install --no-save openpgp@5
+      - run: node scripts/verify.mjs
+      - name: Check the live endpoint
+        run: |
+          set -e
+          URL="https://openpgpkey.mail.zurai02.is-a.dev/.well-known/openpgpkey/mail.zurai02.is-a.dev"
+          curl -fsS -o /dev/null "$URL/policy"
+          curl -fsS "$URL/hu/dj3498u4hyyarh35rkjfnghbjxug6b19?l=contact" -o live.key
+          cmp live.key .well-known/openpgpkey/mail.zurai02.is-a.dev/hu/dj3498u4hyyarh35rkjfnghbjxug6b19
+          echo "Live WKD matches the repo"
