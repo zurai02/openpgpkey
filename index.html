@@ -24,35 +24,43 @@ a.btn.primary{background:var(--acc);border-color:var(--acc);color:#fff}
 .meta{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;font-size:.9rem}.meta span:nth-child(odd){color:var(--mut)}
 .status{display:inline-flex;align-items:center;gap:8px;font-size:.85rem;padding:4px 10px;border:1px solid var(--line);border-radius:99px;margin-bottom:20px}.dot{width:8px;height:8px;border-radius:50%;background:var(--mut)}.ok .dot{background:var(--acc)}.bad .dot{background:#f85149}.warn .dot{background:#d29922}
 pre{position:relative}pre button{position:absolute;top:6px;right:6px;padding:4px 8px;font-size:.75rem}
+.tag{font-size:.75rem;padding:2px 8px;border:1px solid var(--acc);color:var(--acc);border-radius:99px;white-space:nowrap}
+.note{margin-top:14px;padding:12px 14px;border:1px solid #d29922;border-radius:10px;font-size:.88rem;background:rgba(210,153,34,.08)}.note a{color:var(--acc)}
+code{font:.85em ui-monospace,Menlo,monospace}
+.fp{font-size:.95rem}
 footer{margin-top:28px;font-size:.8rem;color:var(--mut)}
 </style>
 </head>
 <body>
 <main>
 <h1>OpenPGP public key</h1>
-<p class="sub">zurai02 · mail.zurai02.is-a.dev</p>
+<p class="sub">zurai02 · mail.zurai02.is-a.dev · <span class="tag">OpenPGP v6 · RFC 9580</span></p>
 <div class="status" id="wkd"><span class="dot"></span><span id="wkdtxt">Checking WKD…</span></div>
 
 <div class="label">Fingerprint</div>
-<div class="fp"><span id="fp">B17D 327D 6FF3 75EA 6F69 BECA 1FAB A434 C713 365D</span><button onclick="navigator.clipboard.writeText('B17D327D6FF375EA6F69BECA1FABA434C713365D');this.textContent='Copied'">Copy</button></div>
+<div class="fp"><span id="fp">E542 75E9 D8AA 939C 7C33 57FF D1B9 D8B9 BC70 BEA3 6859 F2D0 A571 0EB5 BD5E 8C86</span><button onclick="navigator.clipboard.writeText('E54275E9D8AA939C7C3357FFD1B9D8B9BC70BEA36859F2D0A5710EB5BD5E8C86');this.textContent='Copied'">Copy</button></div>
 
 <div class="label">Details</div>
 <div class="meta">
-<span>Algorithm</span><span>Ed25519 (sign) · Cv25519 (encrypt)</span>
-<span>Key ID</span><span>1FABA434C713365D</span>
-<span>Created</span><span>2026-12-04</span>
-<span>Expires</span><span id="exp">2028-12-03</span>
+<span>Format</span><span>OpenPGP v6 (RFC 9580) · SHA-256 fingerprint</span>
+<span>Primary</span><span>Ed25519 · certify only</span>
+<span>Signing</span><span>Ed25519 subkey · <code>72F3 66E6 6E48 DE16</code>…</span>
+<span>Encryption</span><span>X25519 subkey · <code>613E 71DF B435 E7A7</code>…</span>
+<span>Ciphers</span><span>AES-256 · OCB / GCM / EAX (AEAD, SEIPDv2) · SHA-512</span>
+<span>Created</span><span>2026-12-09</span>
+<span>Expires</span><span id="exp">2028-12-08</span>
 <span>Discovery</span><span>Web Key Directory (advanced method)</span>
 </div>
 
 <div class="label">Import</div>
-<pre id="cmd1">gpg --auto-key-locate clear,wkd --locate-keys contact@mail.zurai02.is-a.dev<button onclick="cp(this)">Copy</button></pre>
+<pre id="cmd1">sq network wkd search contact@mail.zurai02.is-a.dev<button onclick="cp(this)">Copy</button></pre>
 <div class="label">Or import directly</div>
-<pre id="cmd2">curl -sL https://openpgpkey.mail.zurai02.is-a.dev/contact.asc | gpg --import<button onclick="cp(this)">Copy</button></pre>
+<pre id="cmd2">curl -sL https://openpgpkey.mail.zurai02.is-a.dev/contact.asc | sq cert import<button onclick="cp(this)">Copy</button></pre>
+<div class="note"><b>Using GnuPG?</b> GnuPG 2.4 and older can't read v6 keys yet. Use Sequoia (<code>sq</code>), Proton Mail, or another RFC 9580 client, or fall back to the <a href="/legacy-v4.asc" download>legacy v4 key</a> (<code>B17D 327D 6FF3 75EA 6F69 BECA 1FAB A434 C713 365D</code>, also on <a href="https://keys.openpgp.org/search?q=B17D327D6FF375EA6F69BECA1FABA434C713365D" rel="noopener">keys.openpgp.org</a>).</div>
 
 <div class="row">
-<a class="btn primary" href="/contact.asc" download>Download key (.asc)</a>
-<a class="btn" href="https://keys.openpgp.org/search?q=B17D327D6FF375EA6F69BECA1FABA434C713365D" rel="noopener">keys.openpgp.org</a>
+<a class="btn primary" href="/contact.asc" download>Download v6 key (.asc)</a>
+<a class="btn" href="/legacy-v4.asc" download>Legacy v4 key</a>
 <a class="btn" href="https://github.com/zurai02/openpgpkey" rel="noopener">Source</a>
 </div>
 
@@ -61,7 +69,7 @@ footer{margin-top:28px;font-size:.8rem;color:var(--mut)}
 <script>
 function cp(b){const t=b.parentNode.firstChild.textContent.trim();navigator.clipboard.writeText(t);b.textContent='Copied';setTimeout(()=>b.textContent='Copy',1500)}
 (async()=>{const el=document.getElementById('wkd'),tx=document.getElementById('wkdtxt');
-const days=Math.round((new Date('2028-12-03T08:11:35Z')-Date.now())/864e5);
+const days=Math.round((new Date('2028-12-08T07:56:28Z')-Date.now())/864e5);
 try{const r=await fetch('/.well-known/openpgpkey/mail.zurai02.is-a.dev/hu/dj3498u4hyyarh35rkjfnghbjxug6b19?l=contact',{cache:'no-store'});
 const p=await fetch('/.well-known/openpgpkey/mail.zurai02.is-a.dev/policy',{cache:'no-store'});
 if(r.ok&&p.ok&&(await r.arrayBuffer()).byteLength>100){

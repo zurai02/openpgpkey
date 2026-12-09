@@ -13,8 +13,8 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
-      - run: npm install --no-save openpgp@5
+          node-version: 22
+      - run: npm install --no-save openpgp@6
       - run: node scripts/verify.mjs
       - name: Check the live endpoint
         run: |
